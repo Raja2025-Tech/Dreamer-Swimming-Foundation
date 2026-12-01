@@ -18,26 +18,30 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
-      - run: npm install --no-audit --no-fund --prefix tests && npm install --no-audit --no-fund --prefix autopilot
-      - name: Rules and Autopilot tests
+      - name: Install and run the tests
         id: run
         continue-on-error: true
         run: |
-          export NODE_PATH=$PWD/tests/node_modules
-          npx -y firebase-tools@15.37.0 emulators:exec --only firestore --project demo-dsf \
-            "node tests/rules.test.mjs; r=\$?; FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node tests/autopilot.test.mjs; a=\$?; exit \$((r+a))" > run.log 2>&1
+          set -o pipefail
+          {
+            echo "== install"; npm install --no-audit --no-fund --prefix tests && npm install --no-audit --no-fund --prefix autopilot || exit 10
+            echo "== emulator"
+            npx -y firebase-tools@15.37.0 emulators:exec --only firestore --project demo-dsf \
+              'node tests/rules.test.mjs; r=$?; FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node tests/autopilot.test.mjs; a=$?; exit $((r+a))'
+          } > run.log 2>&1
       - name: Save results to the ci-results branch
         if: always()
-        env:
-          TOKEN: ${{ github.token }}
         run: |
+          set +e
           name="$(echo "$GITHUB_REF_NAME" | tr '/' '_').txt"
-          mkdir -p /tmp/res && cd /tmp/res
-          { echo "commit $GITHUB_SHA on $GITHUB_REF_NAME — $(date -u)"; echo "outcome: ${{ steps.run.outcome }}"; cat "$GITHUB_WORKSPACE/test-results.txt" 2>/dev/null; echo; echo "----- full log -----"; tail -n 250 "$GITHUB_WORKSPACE/run.log" 2>/dev/null; } > "$name"
-          git init -q && git checkout -q -b ci-results
-          git config user.name "dsf-ci" && git config user.email "ci@users.noreply.github.com"
-          git add . && git commit -qm "Test results for $GITHUB_SHA"
-          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results
+          { echo "commit $GITHUB_SHA on $GITHUB_REF_NAME — $(date -u)"; echo "outcome: ${{ steps.run.outcome }}"; cat test-results.txt; echo; echo "----- log -----"; tail -n 300 run.log; } > "/tmp/$name" 2>&1
+          git config user.name "dsf-ci"; git config user.email "ci@users.noreply.github.com"
+          git checkout -q --orphan ci-results
+          git rm -rq --cached . > /dev/null 2>&1
+          cp "/tmp/$name" "./$name"
+          git add -f "$name"
+          git commit -qm "Test results for $GITHUB_SHA"
+          git push -f origin ci-results
       - name: Fail if tests failed
         if: steps.run.outcome != 'success'
         run: exit 1

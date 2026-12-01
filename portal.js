@@ -2572,7 +2572,8 @@ async function tMessages(p) {
   tMessagesList(p, list);
 }
 function waText(m) {
-  return `*${MSG_KINDS[m.kind] || "Message"}: ${m.title}*` + (isMeeting(m) ? `\n📅 ${new Date(m.meetDate + "T12:00:00Z").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}, ${fmt12(m.meetTime)}${m.place ? "\n📍 " + m.place : ""}${m.link ? "\n🔗 " + m.link : ""}` : "")
+  const k = MSG_KINDS[m.kind] || "Message", head = m.title.toLowerCase().startsWith(k.toLowerCase()) ? m.title : `${k}: ${m.title}`;
+  return `*${head}*` + (isMeeting(m) ? `\n📅 ${new Date(m.meetDate + "T12:00:00Z").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}, ${fmt12(m.meetTime)}${m.place ? "\n📍 " + m.place : ""}${m.link ? "\n🔗 " + m.link : ""}` : "")
     + (m.body ? "\n\n" + m.body : "") + `\n\nPlease reply in the Dreamer Student portal (🔔).\n— Dreamer Swimming Foundation`;
 }
 async function shareBox(m) {
