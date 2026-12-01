@@ -1,0 +1,40 @@
+name: Tests
+# Checks the real Firestore security rules and the Autopilot in the Firebase emulator.
+on:
+  push:
+    branches: [main, "ci-*"]
+    paths: ["firestore.rules", "autopilot/**", "tests/**", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tests-${{ github.ref }}
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install --no-audit --no-fund --prefix tests && npm install --no-audit --no-fund --prefix autopilot
+      - name: Rules and Autopilot tests
+        id: run
+        continue-on-error: true
+        run: |
+          export NODE_PATH=$PWD/tests/node_modules
+          npx -y firebase-tools@15.37.0 emulators:exec --only firestore --project demo-dsf \
+            "node tests/rules.test.mjs; r=\$?; FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node tests/autopilot.test.mjs; a=\$?; exit \$((r+a))" > run.log 2>&1
+      - name: Save results to the ci-results branch
+        if: always()
+        run: |
+          { echo "commit ${GITHUB_SHA} on ${GITHUB_REF_NAME} — $(date -u)"; echo "outcome: ${{ steps.run.outcome }}"; cat test-results.txt 2>/dev/null; echo; echo "----- full log -----"; tail -n 200 run.log; } > results.txt
+          git config user.name "dsf-ci"; git config user.email "ci@users.noreply.github.com"
+          git fetch -q origin ci-results || true
+          git switch -q --orphan tmp-results; git rm -rq --cached . 2>/dev/null || true
+          mkdir -p out && mv results.txt "out/${GITHUB_REF_NAME//\//_}.txt"
+          git add -f out && git commit -qm "Test results for ${GITHUB_SHA}" && git push -qf origin HEAD:ci-results
+      - name: Fail if tests failed
+        if: steps.run.outcome != 'success'
+        run: exit 1
