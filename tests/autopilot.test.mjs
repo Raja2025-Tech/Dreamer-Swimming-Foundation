@@ -20,7 +20,7 @@ await set("settings/autopilot", { enabled: true, expireMembers: true, closeSessi
   birthdayWishes: true, cleanHolidays: true, deleteProofs: true, proofDays: 30, cleanMessages: true, email: false, dailySummary: true });
 await set("settings/portal", { sessionId: "S2026-09", admissionsOpen: true, checkinOpen: true });
 await set("settings/fees", { admission: 1500, monthly: 800 });
-await set("sessions/S2026-09", { name: "Session 2026", start: "2026-09-01", months: 6, end: "2027-02-27", status: "open" });
+await set("sessions/S2026-09", { name: "Session 2026", start: "2026-09-01", months: 6, end: "2027-02-20", status: "open" });
 await set("public/site", { sessionOpen: true, holidays: ["2027-01-26 Republic Day", add(3) + " Holi"], holidayDates: ["2027-01-26", add(3)] });
 await set("students/expired", Object.assign({ name: "EXPIRED ONE", status: "active", validTill: add(-1), dob: "2014-01-01", email: "e@x.com" }, base));
 await set("students/due", Object.assign({ name: "DUE TWO", status: "active", validTill: add(60), dob: "2014-01-02", email: "d@x.com" }, base));
@@ -66,7 +66,7 @@ t("run recorded in the activity log", !(await db.collection("audit").where("by",
 
 try { log2 = run(); } catch (e) { log2 = String(e.stdout || e); }
 const count = (await db.collection("messages").get()).docs.filter((d) => d.id.startsWith("auto_")).length;
-t("running again sends nothing twice", count === 4 && !/reminder\(s\)/.test(log2), `${count} auto messages; second run: ${log2}`);
+t("running again sends nothing twice", count === 6 && !/reminder\(s\)/.test(log2), `${count} auto messages; second run: ${log2}`);
 
 await db.doc("settings/autopilot").set({ enabled: false }, { merge: true });
 await set("students/expired2", Object.assign({ name: "X", status: "active", validTill: add(-3) }, base));

@@ -168,6 +168,23 @@ await t("trainers can't post when publishing is off", async () => {
 });
 await t("unknown collections are closed", () => assertFails(setDoc(doc(ADM(), "hacker/x"), { a: 1 })));
 
+// ---------- applicant's normal steps (must stay inside Firestore's evaluation limits)
+await t("an applicant can edit their admission form", async () => {
+  await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), "students/app1"), Object.assign(app({ email: "a1@gmail.com" }), { createdAt: new Date(), updatedAt: new Date() })));
+  await assertSucceeds(updateDoc(doc(as("app1", "a1@gmail.com"), "students/app1"), { address: "NEW ADDRESS ROAD", batch: "Night 8:00 PM", updatedAt: serverTimestamp() }));
+});
+await t("an applicant pays the admission fee (payment + status together)", async () => {
+  const d = as("app1", "a1@gmail.com");
+  const { writeBatch } = await import("firebase/firestore");
+  const b = writeBatch(d);
+  b.set(doc(d, "payments/upi_431234567800"), { uid: "app1", name: "NEW KID", studentId: "", purpose: "Admission Fees", items: { "Admission Fees": 1500 }, amount: 1500, method: "upi", utr: "431234567800", status: "pending", createdAt: serverTimestamp() });
+  b.update(doc(d, "students/app1"), { status: "fee_submitted", updatedAt: serverTimestamp() });
+  await assertSucceeds(b.commit());
+});
+await t("a student can ask for their data to be deleted", () => assertSucceeds(updateDoc(doc(STU(), "students/stu1"), { deleteRequested: true, deleteRequestedAt: serverTimestamp() })));
+await t("a student can download their own attendance", () => assertSucceeds(getDocs(query(collection(STU(), "attendance"), where("uid", "==", "stu1")))));
+await t("a student can list their own payments", () => assertSucceeds(getDocs(query(collection(STU(), "payments"), where("uid", "==", "stu1")))));
+
 await env.cleanup();
 const fails = results.filter((r) => r[0] === "FAIL");
 const out = results.map((r) => r.join("  ")).join("\n") + `\n\nRULES: ${results.length - fails.length} passed, ${fails.length} failed\n`;
