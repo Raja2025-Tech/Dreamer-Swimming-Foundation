@@ -1523,6 +1523,7 @@ const FRESH = [
   ["certificates", "Certificates", ["certificates", "cert_public"]],
   ["notices", "Notices", ["notices"]],
   ["magazine", "Magazine photos and PDFs", ["magazine"]],
+  ["messages", "Messages, meetings and replies", ["messages"]],
 ];
 async function startFresh(keys, counters, out) {
   let total = 0;
@@ -1533,6 +1534,7 @@ async function startFresh(keys, counters, out) {
       const docs = (await F.getDocs(F.collection(db, col))).docs;
       let refs = docs.map((d) => d.ref);
       if (col === "magazine") for (const d of docs) { const n = d.data().parts || 0; for (let i = 0; i < n; i++) refs.push(F.doc(db, "magazine", d.id, "parts", String(i))); }
+      if (col === "messages") for (const d of docs) refs = refs.concat((await F.getDocs(F.collection(db, "messages", d.id, "rsvp")).catch(() => ({ docs: [] }))).docs.map((x) => x.ref));
       await deleteRefs(refs, (n, t) => (out.textContent = `Clearing ${label.toLowerCase()}… ${n}/${t}`));
       total += docs.length;
     }
