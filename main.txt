@@ -1,0 +1,394 @@
+commit 76e483221ea9be86833ef5199829a88e171f4cb9 on main — Sat Dec  5 13:34:01 UTC 2026
+outcome: success
+PASS  new student can submit a complete admission form
+PASS  under-5 application is refused
+PASS  application without age-proof type is refused
+PASS  application with bad pin code is refused
+PASS  nobody can apply while admissions are closed
+PASS  a student can't make themself active
+PASS  a student can't read another student
+PASS  a student can read their own record
+PASS  an active student can't change their program
+PASS  an active student can update their phone
+PASS  trainers can't read student contact details
+PASS  trainers can read the roster
+PASS  a student can't list all students
+PASS  admin can list students
+PASS  a former student can ask for re-admission
+PASS  …and cancel the request
+PASS  a former student can't re-activate themself
+PASS  re-admission can't change the Student ID
+PASS  an applicant can upload their age proof
+PASS  an age proof must be an image or PDF
+PASS  nobody else can read an age proof
+PASS  trainers can't read age proofs
+PASS  admin can read age proofs
+PASS  an active student can't replace their age proof
+PASS  a student can submit a UPI payment
+PASS  the same UTR can't be submitted twice
+PASS  payment id must match the UTR
+PASS  UTR must be 12 digits
+PASS  unknown fee head is refused
+PASS  a student can't mark a payment as verified
+PASS  a student can't verify their own payment later
+PASS  someone else can't read the payment
+PASS  admin can verify a payment
+PASS  check-in 50 m away is refused
+PASS  check-in with a wrong QR code is refused
+PASS  check-in for another day is refused
+PASS  check-in is refused while QR check-in is switched off
+PASS  check-in is refused on a pool holiday
+PASS  an inactive student can't check in
+PASS  an active student within 20 m checks in
+PASS  a second check-in the same day is refused
+PASS  a trainer can mark a student present by hand
+PASS  a trainer can't mark attendance in someone else's name
+PASS  students can't read the QR code
+PASS  trainers can't replace the QR code
+PASS  admin can replace the QR code
+PASS  a student reads messages for all students
+PASS  a student reads messages for their batch
+PASS  a student can't read another batch's messages
+PASS  a student reads their own reminders
+PASS  a student can't read someone else's reminders
+PASS  a student can't read staff messages
+PASS  a stranger can't read student messages
+PASS  admin can call a parents' meeting
+PASS  a meeting link must be https
+PASS  a trainer can't call a trainers' meeting
+PASS  nobody can send in someone else's name
+PASS  students can't send messages
+PASS  messages can't be edited afterwards
+PASS  a student can reply to a meeting
+PASS  a student can't reply for someone else
+PASS  staff can see the replies
+PASS  settings values are validated
+PASS  Autopilot settings are validated
+PASS  admin can save Autopilot settings
+PASS  trainers can't change settings
+PASS  students can read fees
+PASS  anyone can read the public website info
+PASS  website info refuses unsafe links
+PASS  visitors can't change the website info
+PASS  admin can open a session
+PASS  trainers can't open a session
+PASS  only admins see Autopilot status
+PASS  nobody can fake Autopilot status from a browser
+PASS  staff can add to the activity log in their own name
+PASS  the activity log can't be forged
+PASS  the activity log can't be edited or deleted
+PASS  trainers can't read the activity log
+PASS  an admin can't demote themself
+PASS  admin can add a trainer
+PASS  a trainer can edit their own name
+PASS  a trainer can't make themself admin
+PASS  unverified email can't act as staff
+PASS  anyone can verify a certificate by number
+PASS  nobody can list certificates publicly
+PASS  visitors can read notices
+PASS  trainers can't post when publishing is off
+PASS  unknown collections are closed
+PASS  an applicant can edit their admission form
+PASS  an applicant pays the admission fee (payment + status together)
+PASS  a student can ask for their data to be deleted
+PASS  a student can download their own attendance
+PASS  a student can list their own payments
+
+RULES: 93 passed, 0 failed
+
+--- first run ---
+• 1 membership(s) expired: EXPIRED ONE
+• Session 2026 ended on 20 February 2027 — closed it (admissions and QR check-in are off). Open the next session in Settings.
+• Sent 3 subscription reminder(s) for Mar 2027.
+• Sent 1 renewal reminder(s).
+• Reminded everyone about “Annual meet planning” (7 March 2027).
+• Sent birthday wishes to BDAY FIVE.
+• Removed 1 past holiday(s) from the website.
+• Deleted 1 age-proof document(s) of approved students (privacy).
+• Cleared 1 old notification(s).
+Finished.
+
+PASS  Autopilot runs without problems
+PASS  expired membership becomes inactive
+PASS  …and the roster too
+PASS  valid memberships stay active
+PASS  session closed after end date + 7 grace days
+PASS  admissions and check-in switched off
+PASS  website shows the session has ended
+PASS  unpaid student gets a subscription reminder
+PASS  student who paid gets no reminder
+PASS  expired student gets no fee reminder
+PASS  renewal reminder 7 days before
+PASS  meeting reminder the day before
+PASS  birthday wish on the day
+PASS  past holidays removed, future kept
+PASS  age proof deleted 30+ days after admission
+PASS  applicant's age proof kept
+PASS  old notifications cleared (with replies)
+PASS  status written for the admin
+PASS  daily summary counts
+PASS  run recorded in the activity log
+PASS  running again sends nothing twice
+PASS  switched off = does nothing
+
+AUTOPILOT: 22 passed, 0 failed
+
+----- log -----
+== install
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 175 packages in 15s
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 134 packages in 3s
+== emulator
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated json-ptr@3.1.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[36m[1mi  emulators:[22m[39m Starting emulators: firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-dsf", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.22.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode tests/rules.test.mjs; r=$?; FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node tests/autopilot.test.mjs; a=$?; exit $((r+a))[22m
+[2026-12-05T13:33:54.514Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b364895 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L113:24 for 'create' @ L113, false for 'create' @ L395, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L121, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L395, false for 'create' @ L113, false for 'create' @ L395
+[2026-12-05T13:33:54.592Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b364896 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L113:24 for 'create' @ L113, false for 'create' @ L395, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L121, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L395, false for 'create' @ L113, false for 'create' @ L395
+[2026-12-05T13:33:54.668Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b364897 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L113:24 for 'create' @ L113, false for 'create' @ L395, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L121, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L395, false for 'create' @ L113, false for 'create' @ L395
+[2026-12-05T13:33:54.769Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b364899 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L113:24 for 'create' @ L113, false for 'create' @ L395, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L121, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L395, false for 'create' @ L113, false for 'create' @ L395
+[2026-12-05T13:33:54.860Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b36489b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L113:24 for 'create' @ L113, false for 'create' @ L395, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L121, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L395, false for 'create' @ L113, false for 'create' @ L395
+[2026-12-05T13:33:55.031Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b36489e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L121, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L395, false for 'update' @ L121, false for 'update' @ L395
+[2026-12-05T13:33:55.490Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648a6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L121, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L395, false for 'update' @ L121, false for 'update' @ L395
+[2026-12-05T13:33:55.528Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648a7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L121, Unable to evaluate the expression as the maximum of 1000 expressions to evaluate has been reached. for 'update' @ L395, false for 'update' @ L121, false for 'update' @ L395
+[2026-12-05T13:33:55.606Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648a9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L162:32 for 'create' @ L162, false for 'create' @ L395, evaluation error at L162:32 for 'update' @ L162, false for 'update' @ L395, false for 'update' @ L162, false for 'update' @ L395
+[2026-12-05T13:33:55.722Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648ad error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L162:32 for 'create' @ L162, false for 'create' @ L395, evaluation error at L162:32 for 'update' @ L162, false for 'update' @ L395, false for 'create' @ L162, false for 'create' @ L395
+[2026-12-05T13:33:55.786Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648af error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L183:24 for 'create' @ L183, false for 'create' @ L395, evaluation error at L202:32 for 'update' @ L202, false for 'update' @ L395, false for 'update' @ L202, false for 'update' @ L395
+[2026-12-05T13:33:55.818Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648b0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L183:24 for 'create' @ L183, false for 'create' @ L395, evaluation error at L202:32 for 'update' @ L202, false for 'update' @ L395, false for 'create' @ L183, false for 'create' @ L395
+[2026-12-05T13:33:55.847Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648b1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L183:24 for 'create' @ L183, false for 'create' @ L395, evaluation error at L202:32 for 'update' @ L202, false for 'update' @ L395, false for 'create' @ L183, false for 'create' @ L395
+[2026-12-05T13:33:55.881Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648b2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L183:24 for 'create' @ L183, false for 'create' @ L395, evaluation error at L202:32 for 'update' @ L202, false for 'update' @ L395, false for 'create' @ L183, false for 'create' @ L395
+[2026-12-05T13:33:55.907Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648b3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L183:24 for 'create' @ L183, false for 'create' @ L395, evaluation error at L202:32 for 'update' @ L202, false for 'update' @ L395, false for 'create' @ L183, false for 'create' @ L395
+[2026-12-05T13:33:55.935Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648b4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L202:32 for 'update' @ L202, false for 'update' @ L395, false for 'update' @ L202, false for 'update' @ L395
+[2026-12-05T13:33:56.028Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648b7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L223:9 for 'create' @ L223, false for 'create' @ L395, evaluation error at L246:32 for 'update' @ L246, false for 'update' @ L395, false for 'create' @ L223, false for 'create' @ L395
+[2026-12-05T13:33:56.064Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648b8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L223:9 for 'create' @ L223, false for 'create' @ L395, evaluation error at L246:32 for 'update' @ L246, false for 'update' @ L395, false for 'create' @ L223, false for 'create' @ L395
+[2026-12-05T13:33:56.095Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648b9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L223:9 for 'create' @ L223, false for 'create' @ L395, evaluation error at L246:32 for 'update' @ L246, false for 'update' @ L395, false for 'create' @ L223, false for 'create' @ L395
+[2026-12-05T13:33:56.171Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648bb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L223:9 for 'create' @ L223, false for 'create' @ L395, evaluation error at L246:32 for 'update' @ L246, false for 'update' @ L395, false for 'create' @ L223, false for 'create' @ L395
+[2026-12-05T13:33:56.259Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648be error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L223:9 for 'create' @ L223, false for 'create' @ L395, evaluation error at L246:32 for 'update' @ L246, false for 'update' @ L395, false for 'create' @ L223, false for 'create' @ L395
+[2026-12-05T13:33:56.319Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648c0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L223:9 for 'create' @ L223, false for 'create' @ L395, evaluation error at L246:32 for 'update' @ L246, false for 'update' @ L395, false for 'create' @ L223, false for 'create' @ L395
+[2026-12-05T13:33:56.384Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648c2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L223:9 for 'create' @ L223, false for 'create' @ L395, evaluation error at L246:32 for 'update' @ L246, false for 'update' @ L395, false for 'update' @ L246, false for 'update' @ L395
+[2026-12-05T13:33:56.445Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648c4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L223:9 for 'create' @ L223, false for 'create' @ L395, evaluation error at L246:32 for 'update' @ L246, false for 'update' @ L395, false for 'create' @ L223, false for 'create' @ L395
+[2026-12-05T13:33:56.490Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648c6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L252:23 for 'create' @ L252, false for 'create' @ L395, evaluation error at L252:23 for 'update' @ L252, false for 'update' @ L395, false for 'update' @ L252, false for 'update' @ L395
+[2026-12-05T13:33:56.775Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648d0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L350:24 for 'create' @ L350, false for 'create' @ L395, false for 'create' @ L350, false for 'create' @ L395
+[2026-12-05T13:33:56.802Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648d1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L350:24 for 'create' @ L350, false for 'create' @ L395, false for 'create' @ L350, false for 'create' @ L395
+[2026-12-05T13:33:56.832Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648d2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L350:24 for 'create' @ L350, false for 'create' @ L395, false for 'create' @ L350, false for 'create' @ L395
+[2026-12-05T13:33:56.857Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648d3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L350:24 for 'create' @ L350, false for 'create' @ L395, false for 'create' @ L350, false for 'create' @ L395
+[2026-12-05T13:33:56.882Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648d4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L360, false for 'update' @ L395
+[2026-12-05T13:33:56.934Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648d6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L364, false for 'create' @ L395, false for 'update' @ L364, false for 'update' @ L395
+[2026-12-05T13:33:56.994Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648d8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L304:23 for 'create' @ L304, false for 'create' @ L395, evaluation error at L304:23 for 'update' @ L304, false for 'update' @ L395, false for 'update' @ L304, false for 'update' @ L395
+[2026-12-05T13:33:57.017Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648d9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L304, false for 'create' @ L395, false for 'update' @ L304, false for 'update' @ L395
+[2026-12-05T13:33:57.077Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648db error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L304:23 for 'create' @ L304, false for 'create' @ L395, evaluation error at L304:23 for 'update' @ L304, false for 'update' @ L395, false for 'create' @ L304, false for 'create' @ L395
+[2026-12-05T13:33:57.143Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648de error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L332:23 for 'create' @ L332, false for 'create' @ L395, evaluation error at L332:23 for 'update' @ L332, false for 'update' @ L395, false for 'update' @ L332, false for 'update' @ L395
+[2026-12-05T13:33:57.165Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648df error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L332, false for 'create' @ L395, false for 'update' @ L332, false for 'update' @ L395
+[2026-12-05T13:33:57.217Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648e1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L322:23 for 'create' @ L322, false for 'create' @ L395, evaluation error at L322:23 for 'update' @ L322, false for 'update' @ L395, false for 'create' @ L322, false for 'create' @ L395
+[2026-12-05T13:33:57.281Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648e4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L377, false for 'create' @ L395, false for 'update' @ L377, false for 'update' @ L395
+[2026-12-05T13:33:57.330Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648e6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L383:24 for 'create' @ L383, false for 'create' @ L395, false for 'create' @ L383, false for 'create' @ L395
+[2026-12-05T13:33:57.353Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648e7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'update' @ L390, false for 'update' @ L395
+[2026-12-05T13:33:57.375Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648e8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L390, false for 'delete' @ L395
+[2026-12-05T13:33:57.435Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648ea error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L95:32 for 'update' @ L95, evaluation error at L102:24 for 'update' @ L102, false for 'update' @ L395, false for 'update' @ L95, false for 'update' @ L102, false for 'update' @ L395
+[2026-12-05T13:33:57.506Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648ed error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L95:32 for 'update' @ L95, evaluation error at L102:24 for 'update' @ L102, false for 'update' @ L395, false for 'update' @ L95, false for 'update' @ L102, false for 'update' @ L395
+[2026-12-05T13:33:57.629Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648f3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L289:24 for 'create' @ L289, false for 'create' @ L395, false for 'create' @ L289, false for 'create' @ L395
+[2026-12-05T13:33:57.650Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x2b3648f4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L395, false for 'update' @ L395
+PASS  new student can submit a complete admission form
+PASS  under-5 application is refused
+PASS  application without age-proof type is refused
+PASS  application with bad pin code is refused
+PASS  nobody can apply while admissions are closed
+PASS  a student can't make themself active
+PASS  a student can't read another student
+PASS  a student can read their own record
+PASS  an active student can't change their program
+PASS  an active student can update their phone
+PASS  trainers can't read student contact details
+PASS  trainers can read the roster
+PASS  a student can't list all students
+PASS  admin can list students
+PASS  a former student can ask for re-admission
+PASS  …and cancel the request
+PASS  a former student can't re-activate themself
+PASS  re-admission can't change the Student ID
+PASS  an applicant can upload their age proof
+PASS  an age proof must be an image or PDF
+PASS  nobody else can read an age proof
+PASS  trainers can't read age proofs
+PASS  admin can read age proofs
+PASS  an active student can't replace their age proof
+PASS  a student can submit a UPI payment
+PASS  the same UTR can't be submitted twice
+PASS  payment id must match the UTR
+PASS  UTR must be 12 digits
+PASS  unknown fee head is refused
+PASS  a student can't mark a payment as verified
+PASS  a student can't verify their own payment later
+PASS  someone else can't read the payment
+PASS  admin can verify a payment
+PASS  check-in 50 m away is refused
+PASS  check-in with a wrong QR code is refused
+PASS  check-in for another day is refused
+PASS  check-in is refused while QR check-in is switched off
+PASS  check-in is refused on a pool holiday
+PASS  an inactive student can't check in
+PASS  an active student within 20 m checks in
+PASS  a second check-in the same day is refused
+PASS  a trainer can mark a student present by hand
+PASS  a trainer can't mark attendance in someone else's name
+PASS  students can't read the QR code
+PASS  trainers can't replace the QR code
+PASS  admin can replace the QR code
+PASS  a student reads messages for all students
+PASS  a student reads messages for their batch
+PASS  a student can't read another batch's messages
+PASS  a student reads their own reminders
+PASS  a student can't read someone else's reminders
+PASS  a student can't read staff messages
+PASS  a stranger can't read student messages
+PASS  admin can call a parents' meeting
+PASS  a meeting link must be https
+PASS  a trainer can't call a trainers' meeting
+PASS  nobody can send in someone else's name
+PASS  students can't send messages
+PASS  messages can't be edited afterwards
+PASS  a student can reply to a meeting
+PASS  a student can't reply for someone else
+PASS  staff can see the replies
+PASS  settings values are validated
+PASS  Autopilot settings are validated
+PASS  admin can save Autopilot settings
+PASS  trainers can't change settings
+PASS  students can read fees
+PASS  anyone can read the public website info
+PASS  website info refuses unsafe links
+PASS  visitors can't change the website info
+PASS  admin can open a session
+PASS  trainers can't open a session
+PASS  only admins see Autopilot status
+PASS  nobody can fake Autopilot status from a browser
+PASS  staff can add to the activity log in their own name
+PASS  the activity log can't be forged
+PASS  the activity log can't be edited or deleted
+PASS  trainers can't read the activity log
+PASS  an admin can't demote themself
+PASS  admin can add a trainer
+PASS  a trainer can edit their own name
+PASS  a trainer can't make themself admin
+PASS  unverified email can't act as staff
+PASS  anyone can verify a certificate by number
+PASS  nobody can list certificates publicly
+PASS  visitors can read notices
+PASS  trainers can't post when publishing is off
+PASS  unknown collections are closed
+PASS  an applicant can edit their admission form
+PASS  an applicant pays the admission fee (payment + status together)
+PASS  a student can ask for their data to be deleted
+PASS  a student can download their own attendance
+PASS  a student can list their own payments
+
+RULES: 93 passed, 0 failed
+
+(node:2657) MetadataLookupWarning: received unexpected error = All promises were rejected code = 404, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2674) MetadataLookupWarning: received unexpected error = All promises were rejected code = 404, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2687) MetadataLookupWarning: received unexpected error = All promises were rejected code = 404, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2699) MetadataLookupWarning: received unexpected error = All promises were rejected code = 404, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- first run ---
+• 1 membership(s) expired: EXPIRED ONE
+• Session 2026 ended on 20 February 2027 — closed it (admissions and QR check-in are off). Open the next session in Settings.
+• Sent 3 subscription reminder(s) for Mar 2027.
+• Sent 1 renewal reminder(s).
+• Reminded everyone about “Annual meet planning” (7 March 2027).
+• Sent birthday wishes to BDAY FIVE.
+• Removed 1 past holiday(s) from the website.
+• Deleted 1 age-proof document(s) of approved students (privacy).
+• Cleared 1 old notification(s).
+Finished.
+
+PASS  Autopilot runs without problems
+PASS  expired membership becomes inactive
+PASS  …and the roster too
+PASS  valid memberships stay active
+PASS  session closed after end date + 7 grace days
+PASS  admissions and check-in switched off
+PASS  website shows the session has ended
+PASS  unpaid student gets a subscription reminder
+PASS  student who paid gets no reminder
+PASS  expired student gets no fee reminder
+PASS  renewal reminder 7 days before
+PASS  meeting reminder the day before
+PASS  birthday wish on the day
+PASS  past holidays removed, future kept
+PASS  age proof deleted 30+ days after admission
+PASS  applicant's age proof kept
+PASS  old notifications cleared (with replies)
+PASS  status written for the admin
+PASS  daily summary counts
+PASS  run recorded in the activity log
+PASS  running again sends nothing twice
+PASS  switched off = does nothing
+
+AUTOPILOT: 22 passed, 0 failed
+
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
